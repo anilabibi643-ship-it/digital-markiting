@@ -1,103 +1,116 @@
-import Image from "next/image";
+"use client";
+import React from "react";
+import "./globals.css";
 
-export default function Home() {
+export default function HomePage() {
+  const products = [
+    { id: 1, name: "Product 1", price: "Rs. 2500" },
+    { id: 2, name: "Product 2", price: "Rs. 1800" },
+    { id: 3, name: "Product 3", price: "Rs. 1200" },
+  ];
+
+  const socialIcons = [
+    { name: "F", url: "#", color: "#3b5998" },
+    { name: "T", url: "#", color: "#00acee" },
+    { name: "I", url: "#", color: "#C13584" },
+    { name: "L", url: "#", color: "#0A66C2" },
+  ];
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <main>
+      {/* Header */}
+      <header>
+        <h1>🌐 My Digital Brand</h1>
+        <nav>
+          <a href="#">Home</a>
+          <a href="#">About</a>
+          <a href="#">Services</a>
+          <a href="#">Contact</a>
+        </nav>
+      </header>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
+      {/* Floating Icons */}
+      <div className="floating-icons">
+        {socialIcons.map((icon, i) => (
+          <a key={i} href={icon.url} style={{ backgroundColor: icon.color }}>
+            {icon.name}
           </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+        ))}
+      </div>
+
+      {/* Hero Section */}
+      <section className="hero">
+        <h2 className="hero-heading">Welcome to My Brand</h2>
+        <p className="hero-text">Grow your business with Digital Marketing 🚀</p>
+
+        {/* Banner */}
+        <div className="ad-banner">
+          <h3>🔥 Limited Offer: Get 30% OFF on Services! 🔥</h3>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
+      </section>
+
+      {/* Features */}
+      <section className="section">
+        <h2>Our Features</h2>
+        <div className="cards">
+          <div className="card">
+            <div className="icon">📈</div>
+            <h3>SEO Optimization</h3>
+            <p>Rank your website on Google top results.</p>
+          </div>
+          <div className="card">
+            <div className="icon">📱</div>
+            <h3>Social Media Ads</h3>
+            <p>Promote your brand on all major platforms.</p>
+          </div>
+          <div className="card">
+            <div className="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Create beautiful, responsive websites.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Products */}
+      <section className="section">
+        <h2>Our Products</h2>
+        <div className="cards">
+          {products.map((p) => (
+            <div key={p.id} className="card">
+              <div className="image-placeholder">{p.name} Img</div>
+              <h3>{p.name}</h3>
+              <p>{p.price}</p>
+              <button>Buy Now</button>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Blog */}
+      <section className="section blog">
+        <h2>Latest Blog</h2>
+        <div className="cards">
+          <div className="card">
+            <div className="image-placeholder">Blog Img</div>
+            <h3>How Digital Marketing Helps Your Business</h3>
+            <p>Discover the latest strategies in the digital world.</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Newsletter */}
+      <section className="section subscribe">
+        <h2>Subscribe to Newsletter</h2>
+        <form onSubmit={(e) => e.preventDefault()} className="email-form">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </section>
+
+      {/* Footer */}
+      <footer>
+        <p>&copy; 2025 My Digital Brand. All Rights Reserved.</p>
       </footer>
-    </div>
+    </main>
   );
 }
